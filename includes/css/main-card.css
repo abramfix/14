@@ -1,0 +1,57 @@
+/* =========================================================
+   Abram Fix - main view as a single card
+   Layout and paint only. Nothing is removed from the page: the
+   panels below the card stay in the DOM so the existing scripts
+   keep working. Every hiding rule here stops matching the moment
+   the page hides #initial-screen, which is exactly what its own
+   jailbreak flow does, so the console, payload tabs and log come
+   back on screen as they did before.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   BELOW THE CARD: IN THE DOM, OUT OF SIGHT
+   --------------------------------------------------------- */
+
+/* Exploit console, payload/tools tabs and their cards, the
+   room and status panel, the log. */
+#initial-screen:not(.hidden) ~ #exploit-main-screen {
+    display: none !important;
+}
+
+/* The scroll cue pointed at the panel that is now out of sight. */
+#initial-screen:not(.hidden) #scrollDown {
+    display: none !important;
+}
+
+/* ---------------------------------------------------------
+   START CONTROL: THE ORIGINAL LAUNCH-CARD TREATMENT
+   Gradient, cyan edge, drop shadow, inset highlight and hover
+   glow carried over from .console-card.card-cyan on
+   abramfix.github.io (commit 6da852c, mrps-home.css).
+   --------------------------------------------------------- */
+
+#ps-logo-container {
+    background: linear-gradient(135deg, rgba(16, 34, 65, 0.94), rgba(5, 14, 30, 0.96));
+    border: 2px solid rgba(0, 255, 204, 0.65);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 255, 204, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#ps-logo-container:hover {
+    background: rgba(20, 42, 80, 0.95);
+    border-color: #00ffcc;
+    box-shadow: 0 0 22px rgba(0, 255, 204, 0.7);
+}
+
+/* The PS glyph keeps its colour from the active colour theme
+   (includes/css/colors/*.css sets #ps-logo fill), so the card
+   treatment above works with both the default and vibrant themes. */
+
+/* Label under the button, set like the launch card title. */
+#click-to-start-text {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #63ffe1;
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.35), 0 2px 6px #000;
+}
